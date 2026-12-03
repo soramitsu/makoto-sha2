@@ -1,0 +1,50 @@
+-- @goal sha2::rounds#d.refinement.1 sha256:7b0d974c0e99ee006de57028c1967735f6b64b6b01146b44276b0a5c170deaa5
+intros
+expose_names
+have cells : ∀ a b c d e f g h : Int,
+    (0 ≤ a ∧ a ≤ 4294967295) →
+    (0 ≤ b ∧ b ≤ 4294967295) →
+    (0 ≤ c ∧ c ≤ 4294967295) →
+    (0 ≤ d ∧ d ≤ 4294967295) →
+    (0 ≤ e ∧ e ≤ 4294967295) →
+    (0 ≤ f ∧ f ≤ 4294967295) →
+    (0 ≤ g ∧ g ≤ 4294967295) →
+    (0 ≤ h ∧ h ≤ 4294967295) →
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ∧ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ≤ 4294967295 := by
+  intro a b c d e f g h ha hb hc hd he hf hg hh j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Makoto.Seq.get] <;> omega
+have reduced : ∀ x : Int, 0 ≤ x % 4294967296 ∧ x % 4294967296 ≤ 4294967295 := by
+  intro x
+  omega
+have rounds_ok : ∀ i : Int, 0 ≤ i ∧ i ≤ 64 →
+    Makoto.Seq.len (MakotoPkg.m_sha2.sf_rounds x0_initial x0_words i) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha2.sf_rounds x0_initial x0_words i) j ∧
+      Makoto.Seq.get (MakotoPkg.m_sha2.sf_rounds x0_initial x0_words i) j ≤ 4294967295 := by
+  intro i hi
+  induction e : i.toNat generalizing i with
+  | zero =>
+    rw [MakotoPkg.m_sha2.sf_rounds, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_pos (by omega)]
+    exact h1
+  | succ k ih =>
+    have prev := ih (i - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha2.sf_rounds, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_neg (by omega)]
+    constructor
+    · rfl
+    · apply cells <;> first | apply reduced | exact prev.2 _ (by decide) (by decide)
+have result := rounds_ok x0_n h3
+rw [MakotoPkg.m_sha2.sf_rounds, dif_pos ⟨⟨h1, h2⟩, h3⟩] at result
+by_cases h : x0_n = 0
+· rw [if_pos h]
+  rwa [dif_pos h] at result
+· rw [if_neg h]
+  rwa [dif_neg h] at result
+
+-- @goal sha2::rounds#d.spec_wf.16 sha256:bcb070f3aa3667d06d4e27b3e368384425869cf11750a206dbed6ba5a697dd96
+intro _ _ n
+intros
+change 0 ≤ n - 1 ∧ n - 1 < 64
+omega

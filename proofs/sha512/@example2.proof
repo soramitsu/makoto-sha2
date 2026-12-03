@@ -1,0 +1,5 @@
+-- @goal sha512::@example2#d.example.1 sha256:f3474c4858aa3e75cc2773632ecea532acb8a96da636486c1d861197da048ab5
+first | ukehi_finite | decide +kernel
+
+-- @goal sha512::@example2#d.example.2 sha256:ec6b03a4c265489cf6e0d5fe0dac109c920f204bc2a35dd14853f5748962554b
+decide +kernel

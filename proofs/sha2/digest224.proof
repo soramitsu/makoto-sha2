@@ -1,0 +1,35 @@
+-- @goal sha2::digest224#s9.invariant_entry.2 sha256:a9e2adac10585ef33850c98eb573b76180e10768a03e46a98a30e728e4b527a7
+intros
+expose_names
+rw [h21]
+simp [Makoto.Seq.subrange]
+
+-- @goal sha2::digest224#s9.invariant_preserved.2 sha256:8f732cd0e9088d63c6a9254f59fbe491b031ee50b898c985afe56ea6bcc03186
+intros
+expose_names
+apply Makoto.Seq.ext
+· rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega),
+      Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)]
+· intro i lo hi
+  rw [Makoto.Seq.len_subrange _ (by omega) (by omega) (by omega)] at hi
+  rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+      Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add, h37]
+  by_cases last : i = x1_i
+  · rw [last, ← h29, Makoto.Seq.get_update_hit _ _ (by omega) h31, h35, h32, h29]
+  · rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+    have saved := congrArg (fun a => Makoto.Seq.get a i) h26
+    dsimp only at saved
+    rw [Makoto.Seq.get_subrange _ (by omega) lo (by omega),
+        Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add] at saved
+    exact saved
+
+-- @goal sha2::digest224#s18.postcondition.1 sha256:91f4b7b96365e6b8f4db285c2a6f6a6802c7ae3047ecc6faf4fb1da887292c8d
+intros
+expose_names
+rw [h27, decide_eq_false_iff_not] at h28
+rw [show x1_i = 28 by omega, h17, h16, h15, h13, h12, h9, h7, h5, h4, h3] at h26
+have full : Makoto.Seq.subrange x1_out 0 28 = x1_out := by
+  rw [← h23.1]
+  simp [Makoto.Seq.subrange, Makoto.Seq.len]
+rw [full] at h26
+exact h26

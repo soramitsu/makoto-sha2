@@ -1,0 +1,50 @@
+-- @goal sha512::rounds#d.refinement.1 sha256:5db41cf345c4a926acc91b547dc6da64e513fb9ee59b7e2fad12e613cfae3ac1
+intros
+expose_names
+have cells : ∀ a b c d e f g h : Int,
+    (0 ≤ a ∧ a ≤ 18446744073709551615) →
+    (0 ≤ b ∧ b ≤ 18446744073709551615) →
+    (0 ≤ c ∧ c ≤ 18446744073709551615) →
+    (0 ≤ d ∧ d ≤ 18446744073709551615) →
+    (0 ≤ e ∧ e ≤ 18446744073709551615) →
+    (0 ≤ f ∧ f ≤ 18446744073709551615) →
+    (0 ≤ g ∧ g ≤ 18446744073709551615) →
+    (0 ≤ h ∧ h ≤ 18446744073709551615) →
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ∧ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ≤ 18446744073709551615 := by
+  intro a b c d e f g h ha hb hc hd he hf hg hh j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Makoto.Seq.get] <;> omega
+have reduced : ∀ x : Int, 0 ≤ x % 18446744073709551616 ∧ x % 18446744073709551616 ≤ 18446744073709551615 := by
+  intro x
+  omega
+have rounds_ok : ∀ i : Int, 0 ≤ i ∧ i ≤ 80 →
+    Makoto.Seq.len (MakotoPkg.m_sha512.sf_rounds x0_initial x0_words i) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_rounds x0_initial x0_words i) j ∧
+      Makoto.Seq.get (MakotoPkg.m_sha512.sf_rounds x0_initial x0_words i) j ≤ 18446744073709551615 := by
+  intro i hi
+  induction e : i.toNat generalizing i with
+  | zero =>
+    rw [MakotoPkg.m_sha512.sf_rounds, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_pos (by omega)]
+    exact h1
+  | succ k ih =>
+    have prev := ih (i - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha512.sf_rounds, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_neg (by omega)]
+    constructor
+    · rfl
+    · apply cells <;> first | apply reduced | exact prev.2 _ (by decide) (by decide)
+have result := rounds_ok x0_n h3
+rw [MakotoPkg.m_sha512.sf_rounds, dif_pos ⟨⟨h1, h2⟩, h3⟩] at result
+by_cases h : x0_n = 0
+· rw [if_pos h]
+  rwa [dif_pos h] at result
+· rw [if_neg h]
+  rwa [dif_neg h] at result
+
+-- @goal sha512::rounds#d.spec_wf.16 sha256:4b91aa3870e4c7272e352077609f7531fdf65947a41bf893c9ecc69c4db06a20
+intro _ _ n
+intros
+change 0 ≤ n - 1 ∧ n - 1 < 80
+omega

@@ -1,0 +1,67 @@
+-- @goal sha2::compress#s2.invariant_entry.2 sha256:1d131ab931dd2827339db7bfd877ff319dd296165d03140435a2c282be62137c
+intros
+rw [MakotoPkg.m_sha2.sf_load_words]
+rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
+
+-- @goal sha2::compress#s2.invariant_preserved.2 sha256:4ab8beb635ce17f24d804e62ec428409b0a483472deb2df93ff618038f75bfea
+intros
+rw [MakotoPkg.m_sha2.sf_load_words]
+rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
+
+-- @goal sha2::compress#s31.invariant_preserved.2 sha256:2bbd8f36e4c11ec69dc18a6fdb3fa1ffff98a188ade01eddbd7d20e6bf5cc0aa
+intros
+rw [MakotoPkg.m_sha2.sf_expand]
+rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
+
+-- @goal sha2::compress#s81.invariant_entry.2 sha256:c4834a32734e58fd0c044c1a07c6293d750248aebd0bbb0c40351a87e9d5dacb
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_rounds, dif_pos (by repeat' first | assumption | apply And.intro | omega), dif_pos (by omega)]
+have cells : ∀ s : List Int, Makoto.Seq.len s = 8 → ∃ a b c d e f g h, s = [a,b,c,d,e,f,g,h] := by
+  intro s hs
+  rcases s with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨h, _ | ⟨_,_⟩⟩⟩⟩⟩⟩⟩⟩⟩
+    <;> simp [Makoto.Seq.len] at hs
+  · exact ⟨a,b,c,d,e,f,g,h,rfl⟩
+  · omega
+obtain ⟨a,b,c,d,e,f,g,h,eq⟩ := cells x0_state h1.1
+subst_vars
+rfl
+
+-- @goal sha2::compress#s81.invariant_preserved.2 sha256:f7d7d669da9857add0a4a7e3df7be539953b9aea31e636142483039ce7ad526f
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_rounds, dif_pos (by repeat' first | assumption | apply And.intro | omega), dif_neg (by omega)]
+rw [show x7_i - 1 = x6_i by omega, ← h73]
+subst_vars
+rfl
+
+-- @goal sha2::compress#s164.postcondition.1 sha256:2f52c11298f03bb4a02c6f0378eed38d7f74554a064d6661e30df8cdb37f9003
+intros
+expose_names
+rw [h17, decide_eq_false_iff_not] at h18
+rw [h74, decide_eq_false_iff_not] at h75
+rw [h16, show x3_i = 64 by omega, show x6_i = 64 by omega] at h73
+unfold MakotoPkg.m_sha2.sf_compressed
+rw [← h73]
+have cells : ∀ s : List Int, Makoto.Seq.len s = 8 → ∃ a b c d e f g h, s = [a,b,c,d,e,f,g,h] := by
+  intro s hs
+  rcases s with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨h, _ | ⟨_,_⟩⟩⟩⟩⟩⟩⟩⟩⟩
+    <;> simp [Makoto.Seq.len] at hs
+  · exact ⟨a,b,c,d,e,f,g,h,rfl⟩
+  · omega
+obtain ⟨a,b,c,d,e,f,g,h,eq⟩ := cells x0_state h1.1
+subst_vars
+rfl
+
+-- @goal sha2::compress#s31.invariant_entry.2 sha256:d7b796b6028acf4a9cc05f2a3fe6cf0b13471190889d50c7f47e23b332f04363
+intros
+expose_names
+rw [h11, decide_eq_false_iff_not] at h12
+rw [MakotoPkg.m_sha2.sf_expand, dif_pos (by repeat' first | assumption | apply And.intro | omega), dif_pos (by omega), h10]
+congr 1 <;> omega

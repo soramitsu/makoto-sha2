@@ -1,0 +1,24 @@
+-- @goal sha512::compressed#d.refinement.1 sha256:e28e09f645bb74ee0a0cf840cc9fb1009eab55554404c631340b449601669737
+intros
+expose_names
+have cells : ∀ a b c d e f g h : Int,
+    (0 ≤ a ∧ a ≤ 18446744073709551615) →
+    (0 ≤ b ∧ b ≤ 18446744073709551615) →
+    (0 ≤ c ∧ c ≤ 18446744073709551615) →
+    (0 ≤ d ∧ d ≤ 18446744073709551615) →
+    (0 ≤ e ∧ e ≤ 18446744073709551615) →
+    (0 ≤ f ∧ f ≤ 18446744073709551615) →
+    (0 ≤ g ∧ g ≤ 18446744073709551615) →
+    (0 ≤ h ∧ h ≤ 18446744073709551615) →
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ∧ Makoto.Seq.get [a,b,c,d,e,f,g,h] j ≤ 18446744073709551615 := by
+  intro a b c d e f g h ha hb hc hd he hf hg hh j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Makoto.Seq.get] <;> omega
+have reduced : ∀ x : Int, 0 ≤ x % 18446744073709551616 ∧ x % 18446744073709551616 ≤ 18446744073709551615 := by
+  intro x
+  omega
+constructor
+· rfl
+· apply cells <;> apply reduced

@@ -1,0 +1,4 @@
+-- @goal sha2::new#s3.postcondition.1 sha256:23bf50911bc6214d54081226346ffeb13762a28861bf2ba829a62a0afd042f32
+intros
+subst_vars
+rfl

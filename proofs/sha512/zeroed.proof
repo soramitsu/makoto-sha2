@@ -1,0 +1,22 @@
+-- @goal sha512::zeroed#d.refinement.1 sha256:c0c45cbc803fe4624ccdaab8793bf968e014ff04fb23d9ecc49c32cf70dc379c
+intros
+expose_names
+induction e : (x0_end - x0_start).toNat generalizing x0_end with
+| zero =>
+  rw [if_pos (show x0_end = x0_start by omega)]
+  exact h1
+| succ k ih =>
+  have prev : Makoto.Seq.len (MakotoPkg.m_sha512.sf_zeroed x0_block x0_start (x0_end - 1)) = 128 ∧
+      ∀ j : Int, 0 ≤ j → j < 128 → 0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_zeroed x0_block x0_start (x0_end - 1)) j ∧ Makoto.Seq.get (MakotoPkg.m_sha512.sf_zeroed x0_block x0_start (x0_end - 1)) j ≤ 255 := by
+    rw [MakotoPkg.m_sha512.sf_zeroed, dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+    have p := ih (x0_end - 1) (by omega) (by omega)
+    by_cases h : x0_end - 1 = x0_start
+    · rw [dif_pos h]
+      rwa [if_pos h] at p
+    · rw [dif_neg h]
+      rwa [if_neg h] at p
+  rw [if_neg (show x0_end ≠ x0_start by omega)]
+  simp only [Makoto.Seq.len_update, prev.1, true_and, Makoto.Seq.get_update]
+  intro j hj hj'
+  have cell := prev.2 j hj hj'
+  split <;> first | exact cell | (omega)

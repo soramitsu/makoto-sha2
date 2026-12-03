@@ -1,0 +1,61 @@
+-- @goal sha512::update#s6.invariant_entry.3 sha256:0f516d08c8b42e9ef19194e30fce91c36bb09650dc382428de8a00fd5e021edc
+intros
+expose_names
+rw [MakotoPkg.m_sha512.sf_absorb, dif_pos ⟨⟨h1, h2.2.2⟩, by omega, by omega⟩]
+rw [dif_pos (by omega), h3, h5]
+
+-- @goal sha512::update#s6.invariant_preserved.3 sha256:98ab48bcb53da2a44c0d6737b14346e8061b58838c5fe88421f946b9c59d2053
+intros
+expose_names
+rw [MakotoPkg.m_sha512.sf_absorb, dif_pos ⟨⟨h1, h2.2.2⟩, by omega, by omega⟩]
+rw [dif_neg (by omega)]
+have prev : x2_i - 1 = x1_i := by omega
+have pos : (x0_ctx.f_low + x2_i - 1) % 128 = x1_used := by omega
+simp only [prev, pos, ← h21]
+have block : x2_block = Makoto.Seq.update x1_block x1_used (Makoto.Seq.get x0_data x1_i) := by rw [h34, h26, h32, h29]
+rw [← block]
+split
+· have full : t9_0 = true := by rw [h42, decide_eq_true_eq]; omega
+  rw [h50 full, h47 full, h46 full]
+· have rest : t9_0 = false := by rw [h42, decide_eq_false_iff_not]; omega
+  rw [h51 rest]
+
+-- @goal sha512::update#s36.postcondition.1 sha256:0e90a8bc2f8fe6708e8377fc55d4bd549228fc9c7e04360aa7789015ec3cf574
+intros
+expose_names
+rw [h24, decide_eq_false_iff_not] at h25
+rw [show x1_i = Makoto.Seq.len x0_data by omega] at h21
+have len : Makoto.Seq.len x0_data % 18446744073709551616 = Makoto.Seq.len x0_data := by omega
+unfold MakotoPkg.m_sha512.sf_appended
+rw [← h21, len]
+rw [h50, h36, h34, h32, h30]
+rcases h41 with carry | noCarry
+· have test := h40.symm.trans carry
+  rw [decide_eq_true_eq, h38, h36, h34, h32, h30, h28, h26] at test
+  rw [if_pos test, h48 carry, h46 carry, h44 carry, h42 carry, h28, h26]
+· have test := h40.symm.trans noCarry
+  rw [decide_eq_false_iff_not, h38, h36, h34, h32, h30, h28, h26] at test
+  rw [if_neg test, h49 noCarry, h28, h26]
+
+-- @goal sha512::update#s6.invariant_preserved.2 sha256:ed5521c848047ebee15d79c10b9a3a1581f06f68530098a6715becc488da5e54
+intros
+expose_names
+rcases h43 with full | rest
+· rw [h52 full, h48 full]
+  rw [h42, decide_eq_true_eq] at full
+  omega
+· rw [h53 rest]
+  rw [h42, decide_eq_false_iff_not] at rest
+  omega
+
+-- @goal sha512::update#s6.invariant_preserved.1 sha256:9fd055e2273a478c256652c4980750bb5af4d1ecd1665956e3687414f722237f
+intros
+expose_names
+rw [h24, decide_eq_true_eq] at h25
+rcases h43 with full | rest
+· rw [h52 full, h48 full]
+  rw [h42, decide_eq_true_eq] at full
+  omega
+· rw [h53 rest]
+  rw [h42, decide_eq_false_iff_not] at rest
+  omega

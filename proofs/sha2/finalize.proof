@@ -1,0 +1,18 @@
+-- @goal sha2::finalize#s20.invariant_entry.2 sha256:ee9a724bcfbf2ad0a79c7e6692758f2c3d45618ca587c15bbd7b220d02f74043
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_encoded, dif_pos ⟨h48.symm ▸ h45, by omega, by omega⟩]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel, MakotoPkg.m_sha2.sf_output_byte] <;> rfl)
+
+-- @goal sha2::finalize#s20.invariant_preserved.2 sha256:36998ee07279adc329ecb8b176baf087f74269b1b61022aafc8bfd784a91d27a
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_encoded, dif_pos ⟨h48.symm ▸ h45, by omega, by omega⟩]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel, MakotoPkg.m_sha2.sf_output_byte] <;> rfl)
+
+-- @goal sha2::finalize#s36.postcondition.1 sha256:43f403586c3ee1407d0587c97cfe08b65d899608fe81bb9da6116379b1474119
+intros
+unfold MakotoPkg.m_sha2.sf_finished MakotoPkg.m_sha2.sf_final_words
+split <;> grind

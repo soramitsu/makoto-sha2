@@ -1,0 +1,49 @@
+-- @goal sha512::expand#d.refinement.1 sha256:9d1fefd2f16c94dfb988189faa5f357840b0840778d23d8f3a99ba7b81f2dad0
+intros
+expose_names
+have bor_ok : ∀ a b, 0 ≤ Makoto.bor 64 false a b ∧ Makoto.bor 64 false a b ≤ 18446744073709551615 := by
+  intro a b
+  have h := Makoto.Word.bor_range 64 false a b
+  change 0 ≤ Makoto.bor 64 false a b ∧ Makoto.bor 64 false a b < 18446744073709551616 at h
+  omega
+have load_words_ok : ∀ n : Int, 0 ≤ n ∧ n ≤ 128 →
+    Makoto.Seq.len (MakotoPkg.m_sha512.sf_load_words x0_block n) = 80 ∧
+    ∀ j : Int, 0 ≤ j → j < 80 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_load_words x0_block n) j ∧ Makoto.Seq.get (MakotoPkg.m_sha512.sf_load_words x0_block n) j ≤ 18446744073709551615 := by
+  intro n hn
+  induction e : (n - 0).toNat generalizing n with
+  | zero =>
+    rw [MakotoPkg.m_sha512.sf_load_words, dif_pos ⟨h1, hn⟩, dif_pos (by omega)]
+    ukehi_finite
+  | succ k ih =>
+    have prev := ih (n - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha512.sf_load_words, dif_pos ⟨h1, hn⟩, dif_neg (by omega)]
+    simp only [Makoto.Seq.len_update, prev.1, true_and, Makoto.Seq.get_update]
+    intro j hj hj'
+    split
+    · apply bor_ok
+    · exact prev.2 j hj hj'
+have expand_ok : ∀ n : Int, 16 ≤ n ∧ n ≤ 80 →
+    Makoto.Seq.len (MakotoPkg.m_sha512.sf_expand x0_block n) = 80 ∧
+    ∀ j : Int, 0 ≤ j → j < 80 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_expand x0_block n) j ∧ Makoto.Seq.get (MakotoPkg.m_sha512.sf_expand x0_block n) j ≤ 18446744073709551615 := by
+  intro n hn
+  induction e : (n - 16).toNat generalizing n with
+  | zero =>
+    rw [MakotoPkg.m_sha512.sf_expand, dif_pos ⟨h1, hn⟩, dif_pos (by omega)]
+    exact load_words_ok 128 (by decide)
+  | succ k ih =>
+    have prev := ih (n - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha512.sf_expand, dif_pos ⟨h1, hn⟩, dif_neg (by omega)]
+    simp only [Makoto.Seq.len_update, prev.1, true_and, Makoto.Seq.get_update]
+    intro j hj hj'
+    split
+    · omega
+    · exact prev.2 j hj hj'
+have result := expand_ok x0_n h2
+rw [MakotoPkg.m_sha512.sf_expand, dif_pos ⟨h1, h2⟩] at result
+by_cases h : x0_n = 16
+· rw [if_pos h]
+  rwa [dif_pos h] at result
+· rw [if_neg h]
+  rwa [dif_neg h] at result

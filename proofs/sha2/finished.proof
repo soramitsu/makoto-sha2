@@ -1,0 +1,40 @@
+-- @goal sha2::finished#d.refinement.1 sha256:eb415a48fd550edf74f295f1f85f50252087b3861dcbd759e8368108b26925f1
+intro x0_ctx _
+have compressed : ∀ state block, Makoto.Seq.len (MakotoPkg.m_sha2.sf_compressed state block) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha2.sf_compressed state block) j ∧ Makoto.Seq.get (MakotoPkg.m_sha2.sf_compressed state block) j ≤ 4294967295 := by
+  intro state block
+  refine ⟨rfl, ?_⟩
+  intro j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  have reduced : ∀ x : Int, 0 ≤ x % 4294967296 ∧ x % 4294967296 ≤ 4294967295 := by
+    intro x
+    omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [MakotoPkg.m_sha2.sf_compressed, Makoto.Seq.get] <;> apply reduced
+have words : Makoto.Seq.len (MakotoPkg.m_sha2.sf_final_words x0_ctx) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha2.sf_final_words x0_ctx) j ∧
+      Makoto.Seq.get (MakotoPkg.m_sha2.sf_final_words x0_ctx) j ≤ 4294967295 := by
+  unfold MakotoPkg.m_sha2.sf_final_words
+  apply compressed
+have encoded : ∀ n : Int, 0 ≤ n ∧ n ≤ 32 →
+    Makoto.Seq.len (MakotoPkg.m_sha2.sf_encoded (MakotoPkg.m_sha2.sf_final_words x0_ctx) n) = 32 ∧
+    ∀ j : Int, 0 ≤ j → j < 32 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha2.sf_encoded (MakotoPkg.m_sha2.sf_final_words x0_ctx) n) j ∧
+      Makoto.Seq.get (MakotoPkg.m_sha2.sf_encoded (MakotoPkg.m_sha2.sf_final_words x0_ctx) n) j ≤ 255 := by
+  intro n hn
+  induction e : n.toNat generalizing n with
+  | zero =>
+    rw [MakotoPkg.m_sha2.sf_encoded, dif_pos ⟨words, hn⟩, dif_pos (by omega)]
+    ukehi_finite
+  | succ k ih =>
+    have prev := ih (n - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha2.sf_encoded, dif_pos ⟨words, hn⟩, dif_neg (by omega)]
+    simp only [Makoto.Seq.len_update, prev.1, true_and, Makoto.Seq.get_update]
+    intro j hj hj'
+    split
+    · unfold MakotoPkg.m_sha2.sf_output_byte
+      omega
+    · exact prev.2 j hj hj'
+exact encoded 32 (by decide)

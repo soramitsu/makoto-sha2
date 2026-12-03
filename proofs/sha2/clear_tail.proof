@@ -1,0 +1,19 @@
+-- @goal sha2::clear_tail#s1.invariant_entry.2 sha256:ef19e860ac507ddc543f725f7c18e6f0d466854fba19663e2232508d03ea0301
+intros
+rw [MakotoPkg.m_sha2.sf_zeroed]
+rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> grind)
+
+-- @goal sha2::clear_tail#s1.invariant_preserved.2 sha256:b4f484d60250e39fc180e9b772a454ff2d3ce6051261611ad9ea7491c9d86475
+intros
+rw [MakotoPkg.m_sha2.sf_zeroed]
+rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+subst_vars
+split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> grind)
+
+-- @goal sha2::clear_tail#s8.postcondition.1 sha256:d38ca658f3487d1fb09376be5500b6775eb53d4bba36f74906a87f730a1e0e25
+intros
+subst_vars
+simp only [decide_eq_false_iff_not] at *
+congr 1 <;> omega

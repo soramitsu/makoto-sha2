@@ -1,0 +1,3 @@
+-- @goal sha2::output_byte#d.refinement.1 sha256:96bcf26c4424a20e9e52afd7b4b6faeb41df372ef14eb733e51199525da17b97
+intros
+omega

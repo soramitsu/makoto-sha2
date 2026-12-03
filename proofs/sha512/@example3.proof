@@ -1,0 +1,16 @@
+-- @goal sha512::@example3#d.example.2 sha256:8e320bd4056d72cb967994df65992d71c852314ad2f0a054e07380837c1018b7
+unfold MakotoPkg.m_sha512.sf_appended
+iterate 2
+  rw [MakotoPkg.m_sha512.sf_absorb]
+  simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos, dif_neg]
+all_goals rfl
+
+-- @goal sha512::@example3#d.example.1 sha256:f712f653043a3d3c26d1a6efade0c8fa23d405a837b49219fe1672aec00b05d7
+have reduced : ∀ a b c d e f g h : Int, ∀ i : Int, 0 ≤ i → i < 8 →
+    0 ≤ Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ∧
+    Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ≤ 18446744073709551615 := by
+  intro a b c d e f g h i hi hi'
+  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Makoto.Seq.get] <;> omega
+repeat' first | apply And.intro | decide +kernel | ukehi_finite | apply reduced

@@ -1,0 +1,6 @@
+-- @goal sha512::@example6#d.example.1 sha256:972e8c9d6c5ff1dfa0b83e8a86d64d1715a6ed5d118ab555f54ed6b888bd9d7c
+first | ukehi_finite | decide +kernel
+
+-- @goal sha512::@example6#d.example.2 sha256:e8bfee55bef2b415b7263fff06c11e84b2a33da77dd604eded309667982e9e27
+intro h
+exact (by decide : ¬ ([0] : List Int) = [7]) (h.2.1 (by decide))

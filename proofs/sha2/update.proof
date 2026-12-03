@@ -1,0 +1,54 @@
+-- @goal sha2::update#s6.invariant_entry.3 sha256:cbe9000ce210fc3c0e14d0130ce265638e1a33b8dbd84aea0f2500f20df31d04
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_absorb, dif_pos ⟨⟨h1, h2.2.2⟩, by omega, by omega⟩]
+rw [dif_pos (by omega), h3, h5]
+
+-- @goal sha2::update#s6.invariant_preserved.3 sha256:b41797996d4fda270564ad1f9d1f189b291d9e177b9ad64f467a7a36cdcf1549
+intros
+expose_names
+rw [MakotoPkg.m_sha2.sf_absorb, dif_pos ⟨⟨h1, h2.2.2⟩, by omega, by omega⟩]
+rw [dif_neg (by omega)]
+have prev : x2_i - 1 = x1_i := by omega
+have pos : (x0_ctx.f_bytes + x2_i - 1) % 64 = x1_used := by omega
+simp only [prev, pos, ← h21]
+have block : x2_block = Makoto.Seq.update x1_block x1_used (Makoto.Seq.get x0_data x1_i) := by rw [h34, h26, h32, h29]
+rw [← block]
+split
+· have full : t9_0 = true := by rw [h42, decide_eq_true_eq]; omega
+  rw [h50 full, h47 full, h46 full]
+· have rest : t9_0 = false := by rw [h42, decide_eq_false_iff_not]; omega
+  rw [h51 rest]
+
+-- @goal sha2::update#s30.postcondition.1 sha256:86d48bb45cea78a9ad608116cd77399c97441a96a30f8687c684efc2412916fd
+intros
+expose_names
+rw [h24, decide_eq_false_iff_not] at h25
+rw [show x1_i = Makoto.Seq.len x0_data by omega] at h21
+have len : Makoto.Seq.len x0_data % 18446744073709551616 = Makoto.Seq.len x0_data := by omega
+unfold MakotoPkg.m_sha2.sf_appended
+rw [← h21, len]
+rw [h38, h36, h34, h32, h30, h28, h26]
+
+-- @goal sha2::update#s6.invariant_preserved.2 sha256:ccc836e487bedc7849c1bf477d0549791e337a23f05811741b90382f68d95e66
+intros
+expose_names
+rcases h43 with full | rest
+· rw [h52 full, h48 full]
+  rw [h42, decide_eq_true_eq] at full
+  omega
+· rw [h53 rest]
+  rw [h42, decide_eq_false_iff_not] at rest
+  omega
+
+-- @goal sha2::update#s6.invariant_preserved.1 sha256:8ba7d51b4600d2c80486363c5bdbe06ff84978dd780499a3c79b4861cc227c6d
+intros
+expose_names
+rw [h24, decide_eq_true_eq] at h25
+rcases h43 with full | rest
+· rw [h52 full, h48 full]
+  rw [h42, decide_eq_true_eq] at full
+  omega
+· rw [h53 rest]
+  rw [h42, decide_eq_false_iff_not] at rest
+  omega

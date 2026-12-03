@@ -1,0 +1,15 @@
+-- @goal sha2::final_words#d.refinement.1 sha256:f47f052434d6efc9a9a41c6a22f989c082736c64fb16e271f4bb059b40202a49
+intros
+have compressed : ∀ state block, Makoto.Seq.len (MakotoPkg.m_sha2.sf_compressed state block) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha2.sf_compressed state block) j ∧ Makoto.Seq.get (MakotoPkg.m_sha2.sf_compressed state block) j ≤ 4294967295 := by
+  intro state block
+  refine ⟨rfl, ?_⟩
+  intro j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  have reduced : ∀ x : Int, 0 ≤ x % 4294967296 ∧ x % 4294967296 ≤ 4294967295 := by
+    intro x
+    omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [MakotoPkg.m_sha2.sf_compressed, Makoto.Seq.get] <;> apply reduced
+apply compressed

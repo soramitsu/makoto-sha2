@@ -1,0 +1,7 @@
+-- @goal sha512::rotate_right#s4.postcondition.1 sha256:4727a695421e9411e91c97303981299677bc77ea24d064d2664244925cc48a3f
+intro word bits
+intros
+subst_vars
+unfold MakotoPkg.m_sha512.sf_rotr
+have e : (64 - bits) % 4294967296 = 64 - bits := Int.emod_eq_of_lt (by omega) (by omega)
+rw [e]

@@ -1,0 +1,6 @@
+-- @goal sha512::rotr#d.refinement.1 sha256:458ba6ef47fcf9d6eb18ca33afab5261c63709a858c6e8119566097de01e1bea
+intro x bits
+intros
+have range := Makoto.Word.bor_range 64 false (x / Makoto.pow2 bits) ((x * Makoto.pow2 ((64 - bits) % 4294967296)) % 18446744073709551616)
+simp only [Makoto.Word.InRange, Bool.false_eq_true, if_false] at range
+omega

@@ -1,0 +1,7 @@
+-- @goal sha2::rotate_right#s4.postcondition.1 sha256:c1234518269a78c2229f8a540c6c952d0c02cb62c81493caa49e2758cecd8cac
+intro word bits
+intros
+subst_vars
+unfold MakotoPkg.m_sha2.sf_rotr
+have e : (32 - bits) % 4294967296 = 32 - bits := Int.emod_eq_of_lt (by omega) (by omega)
+rw [e]

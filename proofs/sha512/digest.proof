@@ -1,0 +1,14 @@
+-- @goal sha512::digest#s4.postcondition.2 sha256:33e536a7ab61da99ed9c0ba7d1e0d486b35a9e9c3e4041bd9ae75960b20c7f1c
+intros
+subst_vars
+solve_by_elim
+
+-- @goal sha512::digest#s4.postcondition.3 sha256:f3af9a1b8fc334379099adc1ef9e7d2d3a1e1d0e6f7509411816cfe4a55e5fac
+intros
+subst_vars
+solve_by_elim
+
+-- @goal sha512::digest#s4.postcondition.1 sha256:a0fc26e78a213637720e3d038d6d6b8e48e79e526aec97d795a450917c56f798
+intros
+subst_vars
+first | rfl | assumption | grind

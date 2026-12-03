@@ -1,0 +1,22 @@
+-- @goal sha512::with_length#d.refinement.1 sha256:4e361f36738eaf5b1308040842defdf9e4645629efb56d5153f37142e5b38624
+intros
+expose_names
+induction e : (x0_n - 0).toNat generalizing x0_n with
+| zero =>
+  rw [if_pos (show x0_n = 0 by omega)]
+  exact h1
+| succ k ih =>
+  have prev : Makoto.Seq.len (MakotoPkg.m_sha512.sf_with_length x0_block x0_high x0_low (x0_n - 1)) = 128 ∧
+      ∀ j : Int, 0 ≤ j → j < 128 → 0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_with_length x0_block x0_high x0_low (x0_n - 1)) j ∧ Makoto.Seq.get (MakotoPkg.m_sha512.sf_with_length x0_block x0_high x0_low (x0_n - 1)) j ≤ 255 := by
+    rw [MakotoPkg.m_sha512.sf_with_length, dif_pos (by repeat' first | assumption | apply And.intro | omega)]
+    have p := ih (x0_n - 1) (by omega) (by omega)
+    by_cases h : x0_n - 1 = 0
+    · rw [dif_pos h]
+      rwa [if_pos h] at p
+    · rw [dif_neg h]
+      rwa [if_neg h] at p
+  rw [if_neg (show x0_n ≠ 0 by omega)]
+  simp only [Makoto.Seq.len_update, prev.1, true_and, Makoto.Seq.get_update]
+  intro j hj hj'
+  have cell := prev.2 j hj hj'
+  split <;> (try split) <;> first | exact cell | (omega)

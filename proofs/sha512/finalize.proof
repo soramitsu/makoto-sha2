@@ -1,0 +1,136 @@
+-- @goal sha512::finalize#s10.postcondition.2 sha256:7154647812ea8e8176c5d762d79bb07e982678946ddc5b7c8f2228f94e0c52d4
+intros
+rfl
+
+-- @goal sha512::finalize#s10.postcondition.3 sha256:0808c55a132c2b1794e2392739ff0d145b42947f7f476674ce18958825c7109e
+intros
+contradiction
+
+-- @goal sha512::finalize#s51.postcondition.2 sha256:dd3dbe594218e89dae01944213d5be13224c25d658d95790ca82fc4ce1e80d67
+intros
+contradiction
+
+-- @goal sha512::finalize#s10.postcondition.1 sha256:fa253eb040f94e525449202000780b67d935bee2f3062fb77ebf7517bcf3e79e
+intros
+expose_names
+have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
+  rw [← h3, h17]
+  rcases h4 with h | h | h | h
+  · rw [h13 h, h5 h, h]
+    rfl
+  · rw [h14 h, h7 h, h]
+    rfl
+  · rw [h15 h, h9 h, h]
+    rfl
+  · rw [h16 h, h11 h, h]
+    rfl
+rw [h21, decide_eq_true_eq, h19] at h22
+rw [← width]
+simp [h22]
+
+-- @goal sha512::finalize#s51.postcondition.1 sha256:befafa86a71e0540f081c86b74b4f5b23f71db8279864bc40f2ce60e0b818209
+intros
+expose_names
+have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
+  rw [← h3, h17]
+  rcases h4 with h | h | h | h
+  · rw [h13 h, h5 h, h]
+    rfl
+  · rw [h14 h, h7 h, h]
+    rfl
+  · rw [h15 h, h9 h, h]
+    rfl
+  · rw [h16 h, h11 h, h]
+    rfl
+rw [h21, decide_eq_false_iff_not, h19] at h22
+rw [← width, h84]
+exact iff_of_true rfl (Classical.byContradiction h22)
+
+-- @goal sha512::finalize#s51.postcondition.3 sha256:deb602895285fdd76feb3fd3b8472a6a7941baefbdbc82c80d48129fd5ebf7a9
+intros
+expose_names
+have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
+  rw [← h3, h17]
+  rcases h4 with h | h | h | h
+  · rw [h13 h, h5 h, h]
+    rfl
+  · rw [h14 h, h7 h, h]
+    rfl
+  · rw [h15 h, h9 h, h]
+    rfl
+  · rw [h16 h, h11 h, h]
+    rfl
+rw [h21, decide_eq_false_iff_not, h19] at h22
+rw [h87, decide_eq_false_iff_not] at h88
+have bound : x0_width ≤ 64 := by
+  rw [width]
+  cases x0_ctx.f_algorithm <;> decide
+have final : x3_state = MakotoPkg.m_sha512.sf_final_words x0_ctx := by
+  unfold MakotoPkg.m_sha512.sf_final_words
+  rw [h79, h78, h75, h74, h66, h64, h62, h60, h58, h70, h68]
+  rcases h45 with pad | noPad
+  · have test := h44.symm.trans pad
+    rw [decide_eq_true_eq, h31, h29, h27] at test
+    rw [if_pos test, if_pos test, h54 pad, h49 pad, h48 pad, h56 pad, h52 pad, h50 pad,
+      h43, h42, h38, h36, h33, h31, h29, h27, h25, h23]
+  · have test := h44.symm.trans noPad
+    rw [decide_eq_false_iff_not, h31, h29, h27] at test
+    rw [if_neg test, if_neg test, h55 noPad, h57 noPad, h43, h42, h38, h36, h33,
+      h31, h29, h27, h25, h23]
+unfold MakotoPkg.m_sha512.sf_output_matches
+refine ⟨by omega, ?_⟩
+intro j hj
+rw [← final]
+exact h86 j (by omega)
+
+-- @goal sha512::finalize#s35.invariant_preserved.2 sha256:678215edb3e7cfc4d27fb82ae8e49134719bb10a99fddf99fe3f8e8f2b2be683
+intros
+expose_names
+rw [h111]
+by_cases last : b0_j = x1_i
+· rw [last, ← h89, Makoto.Seq.get_update_hit _ _ (by omega) h91, h89,
+      h109, h107, h105, h103, h101, h99, h97, h94, h92]
+  rfl
+· rw [Makoto.Seq.get_update_miss _ _ (by omega)]
+  exact h86 b0_j (by omega)
+
+-- @goal sha512::finalize#s35.spec_wf.4 sha256:5d19f1a7c4dec6c5c6eac08c3a2ce79f0fd21824dfff2327735ada56cc411584
+intros
+expose_names
+have bound : x0_width ≤ 64 := by
+  rw [h17]
+  rcases h4 with h | h | h | h
+  · rw [h13 h, h5 h]
+    decide
+  · rw [h14 h, h7 h]
+    decide
+  · rw [h15 h, h9 h]
+    decide
+  · rw [h16 h, h11 h]
+    decide
+omega
+
+-- @goal sha512::finalize#s35.spec_wf.5 sha256:ef559dd4740061036219beae80484da8ac3ae963b9691b0376bf4f124d55c147
+intros
+expose_names
+rw [h21, decide_eq_false_iff_not, h19] at h22
+rw [h111, Makoto.Seq.len_update]
+omega
+
+-- @goal sha512::finalize#s39.bounds.1 sha256:e18431c101881cc33fbb37a11f28e87d2f0fee1bc3980a0503fead979621cc71
+intros
+expose_names
+have bound : x0_width ≤ 64 := by
+  rw [h17]
+  rcases h4 with h | h | h | h
+  · rw [h13 h, h5 h]
+    decide
+  · rw [h14 h, h7 h]
+    decide
+  · rw [h15 h, h9 h]
+    decide
+  · rw [h16 h, h11 h]
+    decide
+rw [h87, decide_eq_true_eq] at h88
+rw [h79, h76.1]
+omega

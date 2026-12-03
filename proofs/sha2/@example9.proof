@@ -1,0 +1,17 @@
+-- @goal sha2::@example9#d.example.1 sha256:461f6988d92bd761460398c1fc1f84643f9da1955c4343822de9e7847685b211
+first | ukehi_finite | decide +kernel
+
+-- @goal sha2::@example9#d.example.2 sha256:ee170972f9c40abf9af0b654cdfd51bc5352ddbb706e848421b182424f803543
+unfold MakotoPkg.m_sha2.sf_finished
+unfold MakotoPkg.m_sha2.sf_appended
+ukehi_fold MakotoPkg.m_sha2.sf_absorb
+unfold MakotoPkg.m_sha2.sf_final_words
+rw [if_neg (by decide +kernel), if_neg (by decide +kernel)]
+ukehi_fold MakotoPkg.m_sha2.sf_zeroed
+ukehi_fold MakotoPkg.m_sha2.sf_with_length
+unfold MakotoPkg.m_sha2.sf_compressed
+ukehi_fold MakotoPkg.m_sha2.sf_expand
+ukehi_fold MakotoPkg.m_sha2.sf_load_words
+ukehi_fold MakotoPkg.m_sha2.sf_rounds
+ukehi_fold MakotoPkg.m_sha2.sf_encoded
+decide +kernel

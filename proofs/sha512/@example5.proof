@@ -1,0 +1,5 @@
+-- @goal sha512::@example5#d.example.1 sha256:3a5872c647f71041585f79022f0cfa7979c74eee5b98ba84e062e4565438165a
+first | ukehi_finite | decide +kernel
+
+-- @goal sha512::@example5#d.example.2 sha256:a95a60b135ca881005f6f89df42fd642c45f6835fe7df00fa5d2600576c08b99
+exact ⟨by decide +kernel, fun _ => rfl, fun h => by contradiction⟩

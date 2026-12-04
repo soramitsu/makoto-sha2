@@ -1,0 +1,10 @@
+-- @goal sha512::update_prefix_respects_extent_and_preserves_state_on_refusal#s17.assert.1 sha256:1bb971a044a735fcd6e50b5401090366265dfdfbf638a9ec07a8fac5567da10e
+intro t0_0 cr1 t1_0 x0_ctx x0_msg t2_0 cr5 t3_0 x0_initial cr7 cw7_0 x1_ctx t4_0 x0_refused cr10 cw10_0 x2_ctx t5_0 x0_accepted t6_0 cr13 t7_0 x0_expected x0_original cw16_0 x1_expected h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40
+have accepted : cr10 = true := h24.mpr (by omega)
+refine ⟨h29.trans (h28.trans accepted), ?_⟩
+rw [h27,h26 accepted,h22.2,h13,h12,h11,h9,h7,h40,h39,h34,h33,h32,h30,h36]
+unfold MakotoPkg.m_sha512.sf_appended MakotoPkg.m_sha512.sf_appended_prefix
+rw [show Makoto.Seq.len ([97,98,99] : List Int) = 3 by decide +kernel]
+ukehi_fold MakotoPkg.m_sha512.sf_absorb
+ukehi_fold MakotoPkg.m_sha512.sf_absorb
+decide +kernel

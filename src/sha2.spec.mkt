@@ -264,6 +264,10 @@ pub spec fn finished(ctx: Sha256) -> [u8; 32] {
 pub fn new() -> Sha256
     ensures result == initial();
 
+/// Compress one complete FIPS 180-4 message block into the supplied state.
+pub fn compress(state: &mut [u32; 8], block: &[u8; 64])
+    ensures state == compressed(old(state), block);
+
 /// Append message bytes. SHA-256 supports messages shorter than 2^64 bits.
 pub fn update(ctx: &mut Sha256, data: &[u8])
     ensures ctx == appended(old(ctx), data);

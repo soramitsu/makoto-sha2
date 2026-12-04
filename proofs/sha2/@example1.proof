@@ -1,5 +1,5 @@
--- @goal sha2::@example1#d.example.2 sha256:5774c236332ec56cbf432a59b58a40eb8e38716add7bff27843ea060475563a5
+-- @goal sha2::@example1#d.example.2 sha256:ae4eff71116bddd88ae4365c357d04409741d50e28867c53519f0a3b2f12e6f7
 first | decide +kernel | ukehi_finite
 
--- @goal sha2::@example1#d.example.1 sha256:acfa3210151736cf6e646de5b7b2ff648405234450ae55e0f8b15928d32eceac
+-- @goal sha2::@example1#d.example.1 sha256:c7498e81969f89365335d8509ed9708c1f4b2bc5413187969425057005929b41
 first | ukehi_finite | decide +kernel

@@ -1,3 +1,3 @@
--- @goal sha512::output_byte#d.refinement.1 sha256:cc969f92f88a6b5c4df0e4c5c92ef56cf9d016c4a0afa7f401f9228b35f9481d
+-- @goal sha512::output_byte#d.refinement.1 sha256:b0f1ae112c7d7b95716e720439ad1effc17815f394c1d78b853f8ba328a27ff7
 intros
 omega

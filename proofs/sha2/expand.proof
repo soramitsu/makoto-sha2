@@ -1,4 +1,4 @@
--- @goal sha2::expand#d.refinement.1 sha256:31343add6073a93bc7bbf9adc8f8e57b62ac627e59e70c8382a29804fb9c8ed4
+-- @goal sha2::expand#d.refinement.1 sha256:a2d5ee52c67f83c29dd19e516bab771aac596551d16f62d39390503177e3eb3b
 intros
 expose_names
 have bor_ok : ∀ a b, 0 ≤ Makoto.bor 32 false a b ∧ Makoto.bor 32 false a b ≤ 4294967295 := by

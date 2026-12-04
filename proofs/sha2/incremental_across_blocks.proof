@@ -1,4 +1,4 @@
--- @goal sha2::incremental_across_blocks#s9.assert.1 sha256:bfcf89df690d6d239aa4b691ad8f4d21774a977b2fbdd421a256834dadc60144
+-- @goal sha2::incremental_across_blocks#s9.assert.1 sha256:59b0b7cea50725946f05ceaefa278485648bbf09b7964db215abddc5ea4c1236
 intros
 expose_names
 rw [h18, h17, h16, h14, h13, h6, h4, h3, h2, h20]
@@ -31,7 +31,7 @@ rw [append0, finalWords]
 ukehi_fold MakotoPkg.m_sha2.sf_encoded
 decide +kernel
 
--- @goal sha2::incremental_across_blocks#s15.assert.1 sha256:f97caec44dd95b0608b0e3fd4ecfeec98c81efd5847be0a7453023bf989447cc
+-- @goal sha2::incremental_across_blocks#s15.assert.1 sha256:634f5d915f09b1eb8cad908ebbcdd881c9af8baff51df1e4c4544615ad199c97
 intros
 expose_names
 rw [h32, h31, h30, h28, h27, h25, h24, h14, h13, h6, h8, h10, h4, h3, h2, h34]

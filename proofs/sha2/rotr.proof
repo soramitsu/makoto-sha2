@@ -1,4 +1,4 @@
--- @goal sha2::rotr#d.refinement.1 sha256:64772d92a0eb51021ebaa3fcca8151f2a53b3744531eaa0fc56402e77cb64fd7
+-- @goal sha2::rotr#d.refinement.1 sha256:86941a2c3dddc948bf9ce17b4fc3073cfb2b58acbb2ba4ee1b66353a23c36233
 intro x bits
 intros
 have range := Makoto.Word.bor_range 32 false (x / Makoto.pow2 bits) ((x * Makoto.pow2 ((32 - bits) % 4294967296)) % 4294967296)

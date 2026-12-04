@@ -2,6 +2,8 @@
 
 SHA-224, SHA-256 and all four SHA-512 family variants, including SHA-384. The SHA-512 streaming API also accepts a length-delimited prefix of a caller-owned buffer with `sha512::update_prefix`.
 
+The public `sha2::compress` operation applies one unpadded 64-byte SHA-256 block to an eight-word chaining state under the same FIPS 180-4 compression contract used by the streaming hash.
+
 ## Modules
 
 - [sha2](src/sha2.spec.mkt) · [implementation](src/sha2.mkt)

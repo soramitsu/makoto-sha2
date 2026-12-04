@@ -1,4 +1,4 @@
--- @goal sha512::rounds#d.refinement.1 sha256:5db41cf345c4a926acc91b547dc6da64e513fb9ee59b7e2fad12e613cfae3ac1
+-- @goal sha512::rounds#d.refinement.1 sha256:761608acf94d4f5b0f53b58d1053929849e13461bd95bd8ce7546fa9a309f02f
 intros
 expose_names
 have cells : ∀ a b c d e f g h : Int,
@@ -43,7 +43,7 @@ by_cases h : x0_n = 0
 · rw [if_neg h]
   rwa [dif_neg h] at result
 
--- @goal sha512::rounds#d.spec_wf.16 sha256:4b91aa3870e4c7272e352077609f7531fdf65947a41bf893c9ecc69c4db06a20
+-- @goal sha512::rounds#d.spec_wf.16 sha256:b48a2c3290277888a0f7f2f48d173e7093ce697a6fddcdef22527598e0abfeef
 intro _ _ n
 intros
 change 0 ≤ n - 1 ∧ n - 1 < 80

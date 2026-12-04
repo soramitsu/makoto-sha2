@@ -1,4 +1,4 @@
--- @goal sha2::finished#d.refinement.1 sha256:eb415a48fd550edf74f295f1f85f50252087b3861dcbd759e8368108b26925f1
+-- @goal sha2::finished#d.refinement.1 sha256:bffeb85f4903fd6c7450cbf809166716c7e6786be93c2a9b8807aea662d20908
 intro x0_ctx _
 have compressed : ∀ state block, Makoto.Seq.len (MakotoPkg.m_sha2.sf_compressed state block) = 8 ∧
     ∀ j : Int, 0 ≤ j → j < 8 →

@@ -1,4 +1,4 @@
--- @goal sha2::zeroed#d.refinement.1 sha256:bf03730ff61baffbb1fd0fa62fdc6c14711ee94380f7835073dd3a855732a50e
+-- @goal sha2::zeroed#d.refinement.1 sha256:c63735ad42cc719dd81a0ba3babf80ff98a55a1befd8b9b0ec1a9a5db2f53e14
 intros
 expose_names
 induction e : (x0_end - x0_start).toNat generalizing x0_end with

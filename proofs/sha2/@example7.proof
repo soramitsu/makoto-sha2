@@ -1,7 +1,7 @@
--- @goal sha2::@example7#d.example.1 sha256:3f933a18e11909e037a4afa2e9d56e6239ee70f5ab23104181a7c51718eef966
+-- @goal sha2::@example7#d.example.1 sha256:4cfd7a8b68b6effbd179f581d010d560924c99a9f6e7ada096edd657c9cce538
 first | ukehi_finite | decide +kernel
 
--- @goal sha2::@example7#d.example.2 sha256:c6dad48d55e04b4b486025e37324c2120a84f9dea513357c64ef102e9cce1824
+-- @goal sha2::@example7#d.example.2 sha256:8366c1ba1681537fadb1eeb661edaa835cd25a7924117f27d2365ec480e28673
 unfold MakotoPkg.m_sha2.sf_finished
 unfold MakotoPkg.m_sha2.sf_appended
 ukehi_fold MakotoPkg.m_sha2.sf_absorb

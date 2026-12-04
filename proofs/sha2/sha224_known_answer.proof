@@ -1,4 +1,4 @@
--- @goal sha2::sha224_known_answer#s4.assert.1 sha256:0df411927976e178ae4aa79b092d46eb18758932c1e01e414d514700292fafa8
+-- @goal sha2::sha224_known_answer#s4.assert.1 sha256:b1738312d76fa674249da121e35adab8de9733022c829528ce6faad172c9dd26
 intros
 expose_names
 rw [h6, h5, h4, h1, h8]

@@ -1,4 +1,4 @@
--- @goal sha2::rotate_right#s4.postcondition.1 sha256:c1234518269a78c2229f8a540c6c952d0c02cb62c81493caa49e2758cecd8cac
+-- @goal sha2::rotate_right#s4.postcondition.1 sha256:f69180e1da1ff8142c2eaf5ff1786e8083c3542e14f0ee777820c833f66be246
 intro word bits
 intros
 subst_vars

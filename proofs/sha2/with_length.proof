@@ -1,4 +1,4 @@
--- @goal sha2::with_length#d.refinement.1 sha256:6870a1f6a90b92c28b769f1497313fb45d017d1751666aa0bc7af13f2306b87a
+-- @goal sha2::with_length#d.refinement.1 sha256:22f6a152ccd2fcdfa70823a2d6764908e082e798997d5739ae191ed89112b824
 intros
 expose_names
 induction e : (x0_n - 0).toNat generalizing x0_n with

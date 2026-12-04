@@ -1,7 +1,7 @@
--- @goal sha2::@example5#d.example.1 sha256:e3fbdefa3f8cb27a9edb11e41d77b83926734606518cd7d1abed3afed10d22ad
+-- @goal sha2::@example5#d.example.1 sha256:bf67525612c7e351e9f1b1b4b103d9a26958a892fde9e939d37654556e238df6
 first | ukehi_finite | decide +kernel
 
--- @goal sha2::@example5#d.example.2 sha256:adaa092ace1b89c0672fcbf7784259fa417402319460fe5a15917dea7455a445
+-- @goal sha2::@example5#d.example.2 sha256:3471c6150c4f44392a09dbded07c50f1a3f82549102b7d315501bc38559e5a9f
 unfold MakotoPkg.m_sha2.sf_finished
 unfold MakotoPkg.m_sha2.sf_final_words
 rw [if_neg (by decide +kernel), if_neg (by decide +kernel)]

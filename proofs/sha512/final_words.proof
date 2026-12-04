@@ -1,4 +1,4 @@
--- @goal sha512::final_words#d.refinement.1 sha256:446b653b83073ba73bda1aafbe8a3db5a8aba0e0fa4c5555a9742e7be9e24445
+-- @goal sha512::final_words#d.refinement.1 sha256:d042b6fac4541b51aae2fc33c708890f7ff2af92f03aa945b13a670533a19424
 intros
 have compressed : ∀ state block, Makoto.Seq.len (MakotoPkg.m_sha512.sf_compressed state block) = 8 ∧
     ∀ j : Int, 0 ≤ j → j < 8 →

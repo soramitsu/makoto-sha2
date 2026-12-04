@@ -1,25 +1,25 @@
--- @goal sha2::compress#s2.invariant_entry.2 sha256:1d131ab931dd2827339db7bfd877ff319dd296165d03140435a2c282be62137c
+-- @goal sha2::compress#s2.invariant_entry.2 sha256:d53f1a1282a5e013f2d874014ededa027101f1d56277a6bcfec30c7e88f71aaa
 intros
 rw [MakotoPkg.m_sha2.sf_load_words]
 rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
 subst_vars
 split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
 
--- @goal sha2::compress#s2.invariant_preserved.2 sha256:4ab8beb635ce17f24d804e62ec428409b0a483472deb2df93ff618038f75bfea
+-- @goal sha2::compress#s2.invariant_preserved.2 sha256:dd3759fc21c3f26c817bd61e64715fbd622a0d7275e9a0650cbf247ee4ff1b52
 intros
 rw [MakotoPkg.m_sha2.sf_load_words]
 rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
 subst_vars
 split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
 
--- @goal sha2::compress#s31.invariant_preserved.2 sha256:2bbd8f36e4c11ec69dc18a6fdb3fa1ffff98a188ade01eddbd7d20e6bf5cc0aa
+-- @goal sha2::compress#s31.invariant_preserved.2 sha256:13b7b831aa57a9a853c243fca74c0544d5f79258d1a85223e4ea4ee8d95471e7
 intros
 rw [MakotoPkg.m_sha2.sf_expand]
 rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
 subst_vars
 split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> rfl)
 
--- @goal sha2::compress#s81.invariant_entry.2 sha256:c4834a32734e58fd0c044c1a07c6293d750248aebd0bbb0c40351a87e9d5dacb
+-- @goal sha2::compress#s81.invariant_entry.2 sha256:69039732d511f1968d35a6210bbb0dfcc8181b4e59e2854603a47657dd7b98b5
 intros
 expose_names
 rw [MakotoPkg.m_sha2.sf_rounds, dif_pos (by repeat' first | assumption | apply And.intro | omega), dif_pos (by omega)]
@@ -33,7 +33,7 @@ obtain ⟨a,b,c,d,e,f,g,h,eq⟩ := cells x0_state h1.1
 subst_vars
 rfl
 
--- @goal sha2::compress#s81.invariant_preserved.2 sha256:f7d7d669da9857add0a4a7e3df7be539953b9aea31e636142483039ce7ad526f
+-- @goal sha2::compress#s81.invariant_preserved.2 sha256:9d3fce76f22516e366781cc4e5740ebb2f7ad9f0b4110d4bc69cb15edc87b362
 intros
 expose_names
 rw [MakotoPkg.m_sha2.sf_rounds, dif_pos (by repeat' first | assumption | apply And.intro | omega), dif_neg (by omega)]
@@ -41,7 +41,7 @@ rw [show x7_i - 1 = x6_i by omega, ← h73]
 subst_vars
 rfl
 
--- @goal sha2::compress#s164.postcondition.1 sha256:2f52c11298f03bb4a02c6f0378eed38d7f74554a064d6661e30df8cdb37f9003
+-- @goal sha2::compress#s164.postcondition.1 sha256:2cbd7db32b967e75b198176d01958444766a4936cd8ac40b98f3453bdae94512
 intros
 expose_names
 rw [h17, decide_eq_false_iff_not] at h18
@@ -59,7 +59,7 @@ obtain ⟨a,b,c,d,e,f,g,h,eq⟩ := cells x0_state h1.1
 subst_vars
 rfl
 
--- @goal sha2::compress#s31.invariant_entry.2 sha256:d7b796b6028acf4a9cc05f2a3fe6cf0b13471190889d50c7f47e23b332f04363
+-- @goal sha2::compress#s31.invariant_entry.2 sha256:864166de21a4dc2cd63d2fba56aedc4330f4196ba13e34619fa609001c60cffe
 intros
 expose_names
 rw [h11, decide_eq_false_iff_not] at h12

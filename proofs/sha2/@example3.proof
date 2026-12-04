@@ -1,18 +1,18 @@
--- @goal sha2::@example3#d.example.2 sha256:8bd124d083cef1fe97695c7e1a9889d7a8b48a64fe02c49176208f0f6bd5359a
+-- @goal sha2::@example3#d.example.2 sha256:c84848e1f4a987072e36ab4cbbd9284cb1eae4985fa65e8b3e4efd837dc58133
 unfold MakotoPkg.m_sha2.sf_appended
 iterate 4
   rw [MakotoPkg.m_sha2.sf_absorb]
   simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos, dif_neg]
 all_goals rfl
 
--- @goal sha2::@example3#d.example.1 sha256:eb5fdd56d794abb787cf03c437c36ce3683a816b239a00656ffd9f35e3d547d0
+-- @goal sha2::@example3#d.example.1 sha256:5370d17c6cf066dbe9417126eed2e887eeaf3a033bcdca5974d1e6fecb539b3e
 first | ukehi_finite | decide +kernel
 
--- @goal sha2::@example3#d.spec_wf.1 sha256:d344c4fc1f0a0c0574d0f51ce24176680d3bc5800aa3429f4964c0492df2e7fb
+-- @goal sha2::@example3#d.spec_wf.1 sha256:f378e10d854ae0a97e565dda7b5f1a95f040ddb51eb6a7c3bbbac157d0364be5
 decide +kernel
 
--- @goal sha2::@example3#d.spec_wf.2 sha256:12a5bd5b209ed166d79425fcc1a68fbe52d287cf9c416c505f19ebc3a40b9775
+-- @goal sha2::@example3#d.spec_wf.2 sha256:124e77f5a36e10f9118207c82cf214add0823e592187673b48036d39a334ce74
 decide +kernel
 
--- @goal sha2::@example3#d.spec_wf.3 sha256:273a33b85348704d458c699c7af44d763e4af6caf41397fb69fb1d403e8bb4e8
+-- @goal sha2::@example3#d.spec_wf.3 sha256:1d8904176ce0ca272d2227cc7d4fd6521adbca5853c8922fc58e244f4cee2bc0
 decide +kernel

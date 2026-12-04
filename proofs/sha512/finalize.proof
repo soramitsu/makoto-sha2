@@ -1,16 +1,16 @@
--- @goal sha512::finalize#s10.postcondition.2 sha256:7154647812ea8e8176c5d762d79bb07e982678946ddc5b7c8f2228f94e0c52d4
+-- @goal sha512::finalize#s10.postcondition.2 sha256:0e7dfe75e0b1cf860f1df05c6af027576a261d26d6c4fb4dc728c5554c76cf55
 intros
 rfl
 
--- @goal sha512::finalize#s10.postcondition.3 sha256:0808c55a132c2b1794e2392739ff0d145b42947f7f476674ce18958825c7109e
+-- @goal sha512::finalize#s10.postcondition.3 sha256:16abeb3f65cefcb253d1fefc0df2574da4a5c60504404c35246bb66fbec71bfa
 intros
 contradiction
 
--- @goal sha512::finalize#s51.postcondition.2 sha256:dd3dbe594218e89dae01944213d5be13224c25d658d95790ca82fc4ce1e80d67
+-- @goal sha512::finalize#s51.postcondition.2 sha256:cf2ae2325572bd5aa8b9c1b8ebbb5de550a1aae9edc90d0a3f61b7366ebda47d
 intros
 contradiction
 
--- @goal sha512::finalize#s10.postcondition.1 sha256:fa253eb040f94e525449202000780b67d935bee2f3062fb77ebf7517bcf3e79e
+-- @goal sha512::finalize#s10.postcondition.1 sha256:0bc741daa4da817aeb4f52c9f8236faf87fa07f553e86611c9cd1a1df597efc9
 intros
 expose_names
 have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
@@ -28,7 +28,7 @@ rw [h21, decide_eq_true_eq, h19] at h22
 rw [← width]
 simp [h22]
 
--- @goal sha512::finalize#s51.postcondition.1 sha256:befafa86a71e0540f081c86b74b4f5b23f71db8279864bc40f2ce60e0b818209
+-- @goal sha512::finalize#s51.postcondition.1 sha256:ba34b2a136254ae8f764a86eaf5da04eca3b01fbc106c3365cc8f15ecdaebfe8
 intros
 expose_names
 have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
@@ -46,7 +46,7 @@ rw [h21, decide_eq_false_iff_not, h19] at h22
 rw [← width, h84]
 exact iff_of_true rfl (Classical.byContradiction h22)
 
--- @goal sha512::finalize#s51.postcondition.3 sha256:deb602895285fdd76feb3fd3b8472a6a7941baefbdbc82c80d48129fd5ebf7a9
+-- @goal sha512::finalize#s51.postcondition.3 sha256:17bb364dec6e0073e2c8841e272e83187bee6ef6d06724b5f304e8f556ce93cd
 intros
 expose_names
 have width : x0_width = MakotoPkg.m_sha512.sf_width x0_ctx.f_algorithm := by
@@ -83,7 +83,7 @@ intro j hj
 rw [← final]
 exact h86 j (by omega)
 
--- @goal sha512::finalize#s35.invariant_preserved.2 sha256:678215edb3e7cfc4d27fb82ae8e49134719bb10a99fddf99fe3f8e8f2b2be683
+-- @goal sha512::finalize#s35.invariant_preserved.2 sha256:6bec63b6a03ff85579a29298bdf208e9801b8a26cd012194cd181627c480dab6
 intros
 expose_names
 rw [h111]
@@ -94,7 +94,7 @@ by_cases last : b0_j = x1_i
 · rw [Makoto.Seq.get_update_miss _ _ (by omega)]
   exact h86 b0_j (by omega)
 
--- @goal sha512::finalize#s35.spec_wf.4 sha256:5d19f1a7c4dec6c5c6eac08c3a2ce79f0fd21824dfff2327735ada56cc411584
+-- @goal sha512::finalize#s35.spec_wf.4 sha256:a270b5bdae2fcf40a4de863369afb534be61f9bfdfdfcda0059ee277028c8ac8
 intros
 expose_names
 have bound : x0_width ≤ 64 := by
@@ -110,14 +110,14 @@ have bound : x0_width ≤ 64 := by
     decide
 omega
 
--- @goal sha512::finalize#s35.spec_wf.5 sha256:ef559dd4740061036219beae80484da8ac3ae963b9691b0376bf4f124d55c147
+-- @goal sha512::finalize#s35.spec_wf.5 sha256:ad80e9855d9d8845b905f90ead1f42131d58b184a52ee05ef9e288be237e1db2
 intros
 expose_names
 rw [h21, decide_eq_false_iff_not, h19] at h22
 rw [h111, Makoto.Seq.len_update]
 omega
 
--- @goal sha512::finalize#s39.bounds.1 sha256:e18431c101881cc33fbb37a11f28e87d2f0fee1bc3980a0503fead979621cc71
+-- @goal sha512::finalize#s39.bounds.1 sha256:c7bee331684e2647f6c47872d14ffe8e087ba10d97d3c2f1e9ac317d20b138a1
 intros
 expose_names
 have bound : x0_width ≤ 64 := by

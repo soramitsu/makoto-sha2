@@ -1,18 +1,18 @@
--- @goal sha2::write_length#s1.invariant_entry.2 sha256:25b49039b7425d80ce750ff62ee2613d889dd3924dcb5c96ece79373e9418512
+-- @goal sha2::write_length#s1.invariant_entry.2 sha256:9eb5f6e5f1ce67a3e6f93c5c827b16ecee89b5e0708fd8be27823c9d66f3e0c3
 intros
 rw [MakotoPkg.m_sha2.sf_with_length]
 rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
 subst_vars
 split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> grind)
 
--- @goal sha2::write_length#s1.invariant_preserved.2 sha256:7ae098fc283d5d15e40d6ed1da000ca1361c2318d7ff037a22ccd8887b17a9b7
+-- @goal sha2::write_length#s1.invariant_preserved.2 sha256:a610f116f473fde38ffc29f2d5ea60663f62caa825832afe0e6a69e6380baa3a
 intros
 rw [MakotoPkg.m_sha2.sf_with_length]
 rw [dif_pos (by repeat' first | assumption | apply And.intro | omega)]
 subst_vars
 split <;> first | rfl | omega | (simp only [Int.add_sub_cancel] <;> grind)
 
--- @goal sha2::write_length#s13.postcondition.1 sha256:3ae7f5b2934d5f7f95a76f35b31e9364e5fb78578d3785a8bd5a79f74dc01723
+-- @goal sha2::write_length#s13.postcondition.1 sha256:651f4dece0b88d8d3555324110e332efe3708cb45a650752fb784bd40ac033c5
 intros
 subst_vars
 simp only [decide_eq_false_iff_not] at *

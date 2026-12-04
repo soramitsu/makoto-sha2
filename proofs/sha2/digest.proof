@@ -1,4 +1,4 @@
--- @goal sha2::digest#s4.postcondition.1 sha256:d5ebf3a744b4c427574604b8a049a49d6bf835efd67e9a1656df25b59f0fb7f0
+-- @goal sha2::digest#s4.postcondition.1 sha256:bad346149d6c8fa16bea30916814a11ce13941f13bca930a34b795e1f909df19
 intros
 subst_vars
 rfl

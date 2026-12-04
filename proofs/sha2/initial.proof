@@ -1,2 +1,2 @@
--- @goal sha2::initial#d.refinement.1 sha256:fea3c6009a149824837044112bce146af4a7ae28551fd6a11e914aa339851d5a
+-- @goal sha2::initial#d.refinement.1 sha256:51d76f85a320aa09f9b92e4c4e45942ad2cded5c849e067cf36cac21f18ddd96
 first | decide +kernel | ukehi_finite

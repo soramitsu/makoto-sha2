@@ -1,8 +1,8 @@
--- @goal sha2::@example4#d.example.2 sha256:70694250dc26dc53aa55c135dde799f3f3c72ba836979993f9211617dd948bca
+-- @goal sha2::@example4#d.example.2 sha256:80c4d4e5d7803d68d24d3b237c1280c532220e2c0c4540baa1c761870ff1cee0
 intro eq
 have h := congrArg MakotoPkg.m_sha2.T_Sha256.f_bytes eq
 revert h
 decide +kernel
 
--- @goal sha2::@example4#d.example.1 sha256:87241ac932958c353427fe03abdc19020234392f2bfd0799e40fa1a1c252a6b0
+-- @goal sha2::@example4#d.example.1 sha256:a7f182f5bdde3aafb8b8afe69242bdebf80b2b44ee5bf41c86ac15c18798827b
 first | ukehi_finite | decide +kernel

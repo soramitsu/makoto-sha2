@@ -1,4 +1,4 @@
--- @goal sha2::appended#d.refinement.1 sha256:512cd695bed4c9fa08e0a41ce03554da08247fcc25d0aa64243f2a99380557d8
+-- @goal sha2::appended#d.refinement.1 sha256:917d391512987ec556b3646bf440bc3c7b3fcc728e071fbbdfa45cdfaadf4c79
 intros
 expose_names
 let valid := fun (a : MakotoPkg.m_sha2.T_Sha256) =>

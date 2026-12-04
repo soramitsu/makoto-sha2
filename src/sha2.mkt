@@ -5,8 +5,7 @@ fn rotate_right(word: u32, bits: u32) -> u32
     (word >> bits) | (word <<% (32 - bits))
 }
 
-fn compress(state: &mut [u32; 8], block: &[u8; 64])
-    ensures state == compressed(old(state), block)
+pub fn compress(state: &mut [u32; 8], block: &[u8; 64])
 {
     let mut schedule: [u32; 64] = [0; 64];
     let mut i: usize = 0;

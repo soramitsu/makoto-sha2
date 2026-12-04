@@ -1,4 +1,4 @@
--- @goal sha512::load_words#d.refinement.1 sha256:89fc68df44d328bbd7988dd5e441b6ef44f4c5c29463d7e96db563908395eec2
+-- @goal sha512::load_words#d.refinement.1 sha256:849aafaa71e8269667c222c48fac2b5d19fd48e866e8d9e9bbc92fe962b978f3
 intros
 expose_names
 have bor_ok : ∀ a b, 0 ≤ Makoto.bor 64 false a b ∧ Makoto.bor 64 false a b ≤ 18446744073709551615 := by

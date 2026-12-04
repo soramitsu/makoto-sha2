@@ -1,10 +1,10 @@
--- @goal sha2::digest224#s9.invariant_entry.2 sha256:a9e2adac10585ef33850c98eb573b76180e10768a03e46a98a30e728e4b527a7
+-- @goal sha2::digest224#s9.invariant_entry.2 sha256:c3877f3d67279f69be915e1603771f5d614572ecf6856ee93e4ada34332aceb0
 intros
 expose_names
 rw [h21]
 simp [Makoto.Seq.subrange]
 
--- @goal sha2::digest224#s9.invariant_preserved.2 sha256:8f732cd0e9088d63c6a9254f59fbe491b031ee50b898c985afe56ea6bcc03186
+-- @goal sha2::digest224#s9.invariant_preserved.2 sha256:59b5144ae25734be38d376382cde7394cbfb9a7023e986bd78f4f6ed9c5ded16
 intros
 expose_names
 apply Makoto.Seq.ext
@@ -23,7 +23,7 @@ apply Makoto.Seq.ext
         Makoto.Seq.get_subrange _ (by omega) lo (by omega), Int.zero_add] at saved
     exact saved
 
--- @goal sha2::digest224#s18.postcondition.1 sha256:91f4b7b96365e6b8f4db285c2a6f6a6802c7ae3047ecc6faf4fb1da887292c8d
+-- @goal sha2::digest224#s18.postcondition.1 sha256:e5ac827a56b0114190b66bd1fdceefcb06a7e03d729e913c1f7c852d702caf59
 intros
 expose_names
 rw [h27, decide_eq_false_iff_not] at h28

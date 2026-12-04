@@ -1,4 +1,4 @@
--- @goal sha512::split_message_and_bad_width#s10.assert.1 sha256:6c2354643903a06160746c35c6a0f81e2495f8de6b35eb912942f7653ff9043b
+-- @goal sha512::split_message_and_bad_width#s10.assert.1 sha256:034dc279cfdd93d683b864d7bb579ff0b496fe6be1812b80dd99b7b3b84dd577
 intros
 expose_names
 have width : x1_ctx.f_algorithm = MakotoPkg.m_sha512.T_Algorithm.v_Sha512 := by

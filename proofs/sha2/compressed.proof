@@ -1,4 +1,4 @@
--- @goal sha2::compressed#d.refinement.1 sha256:3c1b884e097044b3d80146680cb75102b6e7bda1b3315ddc5b2d93033238c206
+-- @goal sha2::compressed#d.refinement.1 sha256:7f3d4e95cbc5ce8820d3a7d0984b2e49e63cf6c925dc90c0bc282372c2ae043c
 intros
 expose_names
 have cells : ∀ a b c d e f g h : Int,

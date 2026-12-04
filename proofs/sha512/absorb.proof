@@ -1,4 +1,4 @@
--- @goal sha512::absorb#d.refinement.1 sha256:a8771ee19ea59de44870464686723f68642ac03fc519f1c8c3f3952d6504439b
+-- @goal sha512::absorb#d.refinement.1 sha256:4904e23b06a361b8ce2ae40b7482120f716bca28a223aea326b22487c6e4a44e
 intros
 expose_names
 let valid := fun (a : MakotoPkg.m_sha512.T_Hasher) =>

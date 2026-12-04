@@ -259,11 +259,17 @@ spec fn absorb(ctx: Hasher, data: Seq<u8>, n: int) -> Hasher
     }
 }
 
-spec fn appended(ctx: Hasher, data: Seq<u8>) -> Hasher {
-    let next = absorb(ctx, data, data.len());
-    let low = ctx.low +% (data.len() as% u64);
+spec fn appended_prefix(ctx: Hasher, data: Seq<u8>, n: int) -> Hasher
+    requires 0 <= n <= data.len()
+{
+    let next = absorb(ctx, data, n);
+    let low = ctx.low +% (n as% u64);
     let high = if low < ctx.low { ctx.high +% 1 } else { ctx.high };
     Hasher { algorithm: ctx.algorithm, state: next.state, block: next.block, low: low, high: high }
+}
+
+spec fn appended(ctx: Hasher, data: Seq<u8>) -> Hasher {
+    appended_prefix(ctx, data, data.len())
 }
 
 spec fn zeroed(block: [u8; 128], start: int, end: int) -> [u8; 128]
@@ -313,6 +319,12 @@ spec fn output_matches(ctx: Hasher, out: Seq<u8>) -> bool {
 
 pub fn new(algorithm: Algorithm) -> Hasher
     ensures result == initial(algorithm);
+
+/// Append exactly the requested prefix. An invalid extent preserves the state.
+pub fn update_prefix(ctx: &mut Hasher, data: &[u8], length: usize) -> bool
+    ensures result <==> length <= data.len()
+    ensures !result ==> ctx == old(ctx)
+    ensures result ==> ctx == appended_prefix(old(ctx), data, length as int);
 
 pub fn update(ctx: &mut Hasher, data: &[u8])
     ensures ctx == appended(old(ctx), data);

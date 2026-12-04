@@ -1,6 +1,6 @@
 # SHA-2 digest family
 
-SHA-224, SHA-256 and all four SHA-512 family variants, including SHA-384.
+SHA-224, SHA-256 and all four SHA-512 family variants, including SHA-384. The SHA-512 streaming API also accepts a length-delimited prefix of a caller-owned buffer with `sha512::update_prefix`.
 
 ## Modules
 

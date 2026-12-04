@@ -82,13 +82,16 @@ pub fn new(algorithm: Algorithm) -> Hasher {
     Hasher { algorithm: algorithm, state: iv, block: [0u8; 128], low: 0, high: 0 }
 }
 
-pub fn update(ctx: &mut Hasher, data: &[u8]) {
+pub fn update_prefix(ctx: &mut Hasher, data: &[u8], length: usize) -> bool {
+    if length > data.len() {
+        return false;
+    }
     let mut state = ctx.state;
     let mut block = ctx.block;
     let mut used = (ctx.low % 128) as usize;
     let mut i: usize = 0;
-    while i < data.len()
-        invariant i <= data.len() && used < 128
+    while i < length
+        invariant i <= length && used < 128
         invariant used == (ctx.low + i) % 128
         invariant (Hasher {
             state: state,
@@ -98,7 +101,7 @@ pub fn update(ctx: &mut Hasher, data: &[u8]) {
             high: ctx.high,
         })
             == absorb(ctx, data, i as int)
-        decreases data.len() - i
+        decreases length - i
     {
         block[used] = data[i];
         used += 1;
@@ -110,11 +113,17 @@ pub fn update(ctx: &mut Hasher, data: &[u8]) {
     }
     ctx.state = state;
     ctx.block = block;
-    let next = ctx.low +% (data.len() as u64);
+    let next = ctx.low +% (length as u64);
     if next < ctx.low {
         ctx.high = ctx.high +% 1;
     }
     ctx.low = next;
+    true
+}
+
+pub fn update(ctx: &mut Hasher, data: &[u8]) {
+    let ok = update_prefix(&mut ctx, &data, data.len());
+    assert ok;
 }
 
 fn clear_tail(block: &mut [u8; 128], start: usize)
@@ -467,4 +476,18 @@ fn split_message_and_bad_width() {
         33,
     ];
     assert ok && actual == expected;
+}
+
+#[test]
+fn update_prefix_respects_extent_and_preserves_state_on_refusal() {
+    let mut ctx = new(Algorithm::Sha512);
+    let msg = b"abc!";
+    let initial = new(Algorithm::Sha512);
+    let refused = update_prefix(&mut ctx, &msg, 5);
+    assert !refused && ctx == initial;
+    let accepted = update_prefix(&mut ctx, &msg, 3);
+    let mut expected = new(Algorithm::Sha512);
+    let original = b"abc";
+    update(&mut expected, &original);
+    assert accepted && ctx == expected;
 }

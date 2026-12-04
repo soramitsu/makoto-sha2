@@ -1,4 +1,4 @@
--- @goal sha512::widths_and_padding#s6.assert.1 sha256:eb5396e1b6e80b1acbfa4ce08eb2cef8fe62160bdc73f7a5adba9e58a0b4a91f
+-- @goal sha512::widths_and_padding#s6.assert.1 sha256:420b6c8e1c3a222d6ac1ddefd3bbca0e226883c46148c64d14e69e392a129dff
 intros
 expose_names
 rw [h13, h12, h11]
@@ -7,7 +7,7 @@ have actual := h10 accepted
 have expected : MakotoPkg.m_sha512.sf_output_matches (MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial t0_0) x0_msg0) x0_expected0 := by
   rw [h14, h5, h1]
   have append0 : MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384) (List.replicate 111 97) = ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha384, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384).f_state, f_block := (List.replicate 111 97 ++ List.replicate 17 0), f_low := 111, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) := by
-    unfold MakotoPkg.m_sha512.sf_appended
+    unfold MakotoPkg.m_sha512.sf_appended MakotoPkg.m_sha512.sf_appended_prefix
     ukehi_fold MakotoPkg.m_sha512.sf_absorb
     decide +kernel
   have finalWords : MakotoPkg.m_sha512.sf_final_words ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha384, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384).f_state, f_block := (List.replicate 111 97 ++ List.replicate 17 0), f_low := 111, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) = [4339100938196966448, 2808360870602300970, 14091014650852307314, 603462017562864527, 10438257245091129867, 10200187963752368138, 11619288718026430228, 1723725005587861177] := by
@@ -32,7 +32,7 @@ refine ⟨accepted, Makoto.Seq.ext ?_ ?_⟩
     decide
   exact (actual.2 i ⟨lo, hi⟩).trans (expected.2 i ⟨lo, by omega⟩).symm
 
--- @goal sha512::widths_and_padding#s13.assert.1 sha256:64b5a589d97f00a6c2630c646b2d437e283fb264c22617c38e1771f303911126
+-- @goal sha512::widths_and_padding#s13.assert.1 sha256:e11d6b51be8cd55988048b2a04cbab725bed9e2fca236c8c3d52545579c9a64d
 intros
 expose_names
 rw [h29, h28, h27]
@@ -41,7 +41,7 @@ have actual := h26 accepted
 have expected : MakotoPkg.m_sha512.sf_output_matches (MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial t2_0) x0_msg1) x0_expected1 := by
   rw [h30, h21, h17]
   have append0 : MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512) (List.replicate 112 97) = ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512).f_state, f_block := (List.replicate 112 97 ++ List.replicate 16 0), f_low := 112, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) := by
-    unfold MakotoPkg.m_sha512.sf_appended
+    unfold MakotoPkg.m_sha512.sf_appended MakotoPkg.m_sha512.sf_appended_prefix
     ukehi_fold MakotoPkg.m_sha512.sf_absorb
     decide +kernel
   have padding : (MakotoPkg.m_sha512.sf_zeroed (Makoto.Seq.update (List.replicate 112 97 ++ List.replicate 16 0) 112 128) 113 128) = (List.replicate 112 97 ++ [128] ++ List.replicate 15 0) := by
@@ -76,7 +76,7 @@ refine ⟨accepted, Makoto.Seq.ext ?_ ?_⟩
     decide
   exact (actual.2 i ⟨lo, hi⟩).trans (expected.2 i ⟨lo, by omega⟩).symm
 
--- @goal sha512::widths_and_padding#s20.assert.1 sha256:022da5834db1c46057a4c26e12c5a900e9d0a18641609d1efb28d305f334806e
+-- @goal sha512::widths_and_padding#s20.assert.1 sha256:911fb004961fffe3760337bf6e2016fbef90ffbfa995588c716605f353187c25
 intros
 expose_names
 rw [h45, h44, h43]
@@ -99,7 +99,7 @@ have expected : MakotoPkg.m_sha512.sf_output_matches (MakotoPkg.m_sha512.sf_appe
     change ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512_224, f_state := (MakotoPkg.m_sha512.sf_compressed (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512_224).f_state (List.replicate 128 97)), f_block := (List.replicate 128 97), f_low := 0, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) = _
     rw [compression]
   have append0 : MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512_224) (List.replicate 128 97) = ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512_224, f_state := [5880963616920309076, 8325739070172432108, 17713071445497703223, 4322004490666889233, 8855631886978319781, 10611306174482755055, 13500827151069377604, 1854483270146129530], f_block := (List.replicate 128 97), f_low := 128, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) := by
-    unfold MakotoPkg.m_sha512.sf_appended
+    unfold MakotoPkg.m_sha512.sf_appended MakotoPkg.m_sha512.sf_appended_prefix
     rw [show Makoto.Seq.len ((List.replicate 128 97) : List Int) = 128 by decide, hit128]
     decide +kernel
   have finalWords : MakotoPkg.m_sha512.sf_final_words ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512_224, f_state := [5880963616920309076, 8325739070172432108, 17713071445497703223, 4322004490666889233, 8855631886978319781, 10611306174482755055, 13500827151069377604, 1854483270146129530], f_block := (List.replicate 128 97), f_low := 128, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) = [2745951936113361508, 12949881830674169286, 10000490039635705833, 13509732456799735157, 11292138213610989965, 14701378251510849107, 13483666903299831791, 7681051094889962785] := by
@@ -124,7 +124,7 @@ refine ⟨accepted, Makoto.Seq.ext ?_ ?_⟩
     decide
   exact (actual.2 i ⟨lo, hi⟩).trans (expected.2 i ⟨lo, by omega⟩).symm
 
--- @goal sha512::widths_and_padding#s27.assert.1 sha256:a5fbbf5d38febb846887ba3e1ac73eb60a0a930cbccc022952fb8a3597dce2d0
+-- @goal sha512::widths_and_padding#s27.assert.1 sha256:1649ffbd0756a4e0e2b64bcc0632b8a77577295699a91b20d7a8fc0aba2f8788
 intros
 expose_names
 rw [h61, h60, h59]
@@ -147,7 +147,7 @@ have expected : MakotoPkg.m_sha512.sf_output_matches (MakotoPkg.m_sha512.sf_appe
     change ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512_256, f_state := (MakotoPkg.m_sha512.sf_compressed (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512_256).f_state (List.replicate 128 97)), f_block := (List.replicate 128 97), f_low := 0, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) = _
     rw [compression]
   have append0 : MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512_256) (List.replicate 129 97) = ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512_256, f_state := [9552458747849184322, 18179901401244374503, 12015458894544020903, 849647667535362460, 9848686777839317658, 7101624026349390988, 14483771601630046998, 7268052143648595711], f_block := (List.replicate 128 97), f_low := 129, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) := by
-    unfold MakotoPkg.m_sha512.sf_appended
+    unfold MakotoPkg.m_sha512.sf_appended MakotoPkg.m_sha512.sf_appended_prefix
     ukehi_fold MakotoPkg.m_sha512.sf_absorb from 128
     rw [hit128]
     decide +kernel

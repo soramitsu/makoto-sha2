@@ -1,0 +1,45 @@
+-- @goal sha512::appended_prefix#d.refinement.1 sha256:51ce5644c1bf5d35488038f8a00a1f0e05b92e3e698121985207b82ebeb04be2
+intros
+expose_names
+let valid := fun (a : MakotoPkg.m_sha512.T_Hasher) =>
+  (Makoto.Seq.len a.f_state = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 → 0 ≤ Makoto.Seq.get a.f_state j ∧ Makoto.Seq.get a.f_state j ≤ 18446744073709551615) ∧
+  (Makoto.Seq.len a.f_block = 128 ∧
+    ∀ j : Int, 0 ≤ j → j < 128 → 0 ≤ Makoto.Seq.get a.f_block j ∧ Makoto.Seq.get a.f_block j ≤ 255) ∧
+  ((0 ≤ a.f_low ∧ a.f_low ≤ 18446744073709551615) ∧ (0 ≤ a.f_high ∧ a.f_high ≤ 18446744073709551615))
+have compressed : ∀ state block, Makoto.Seq.len (MakotoPkg.m_sha512.sf_compressed state block) = 8 ∧
+    ∀ j : Int, 0 ≤ j → j < 8 →
+      0 ≤ Makoto.Seq.get (MakotoPkg.m_sha512.sf_compressed state block) j ∧ Makoto.Seq.get (MakotoPkg.m_sha512.sf_compressed state block) j ≤ 18446744073709551615 := by
+  intro state block
+  refine ⟨rfl, ?_⟩
+  intro j hj hj'
+  have cases : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
+  have reduced : ∀ x : Int, 0 ≤ x % 18446744073709551616 ∧ x % 18446744073709551616 ≤ 18446744073709551615 := by
+    intro x
+    omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [MakotoPkg.m_sha512.sf_compressed, Makoto.Seq.get] <;> apply reduced
+have absorb : ∀ i : Int, 0 ≤ i ∧ i ≤ Makoto.Seq.len x0_data → valid (MakotoPkg.m_sha512.sf_absorb x0_ctx x0_data i) := by
+  intro i hi
+  induction e : i.toNat generalizing i with
+  | zero =>
+    rw [MakotoPkg.m_sha512.sf_absorb, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_pos (by omega)]
+    exact h1
+  | succ k ih =>
+    have prev := ih (i - 1) (by omega) (by omega)
+    rw [MakotoPkg.m_sha512.sf_absorb, dif_pos ⟨⟨h1, h2⟩, hi⟩, dif_neg (by omega)]
+    dsimp only [valid] at prev ⊢
+    refine ⟨?_, ⟨?_, ?_⟩, h1.2.2⟩
+    · split
+      · apply compressed
+      · exact prev.1
+    · rw [Makoto.Seq.len_update, prev.2.1.1]
+    · intro j hj hj'
+      rw [Makoto.Seq.get_update]
+      split
+      · exact h2 _ (by omega) (by omega)
+      · exact prev.2.1.2 j hj hj'
+have result := absorb x0_n (by omega)
+refine ⟨result.1, result.2.1, ?_⟩
+dsimp only
+split <;> omega

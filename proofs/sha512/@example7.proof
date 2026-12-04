@@ -1,29 +1,5 @@
--- @goal sha512::@example7#d.example.1 sha256:70e55c69a9257dfdb167ae54d0b2d5eaa84bad1819be06b4c6f5d735a7896b86
+-- @goal sha512::@example7#d.example.1 sha256:bda0c64bf9ae6a610c28a02b0e6621b244e2e8e1c49b32754c54928a0823bf57
 first | ukehi_finite | decide +kernel
 
--- @goal sha512::@example7#d.example.2 sha256:dd5da67eef5c8b8a38b36b2d5d0e7291edc6a416b68e1f24d041447cd635bee3
-refine ⟨by decide, fun h => False.elim (h rfl), fun _ => ?_⟩
-have append0 : MakotoPkg.m_sha512.sf_appended (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384) [97, 98, 99] = ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha384, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384).f_state, f_block := ([97, 98, 99] ++ List.replicate 125 0), f_low := 3, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) := by
-  unfold MakotoPkg.m_sha512.sf_appended
-  ukehi_fold MakotoPkg.m_sha512.sf_absorb
-  decide +kernel
-have padding : (MakotoPkg.m_sha512.sf_zeroed (Makoto.Seq.update ([97, 98, 99] ++ List.replicate 125 0) 3 128) 4 128) = ([97, 98, 99, 128] ++ List.replicate 124 0) := by
-  ukehi_fold MakotoPkg.m_sha512.sf_zeroed
-  decide +kernel
-have lengthBlock : MakotoPkg.m_sha512.sf_with_length ([97, 98, 99, 128] ++ List.replicate 124 0) 0 24 8 = ([97, 98, 99, 128] ++ List.replicate 123 0 ++ [24]) := by
-  ukehi_fold MakotoPkg.m_sha512.sf_with_length
-  decide +kernel
-have finalWords : MakotoPkg.m_sha512.sf_final_words ({ f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha384, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384).f_state, f_block := ([97, 98, 99] ++ List.replicate 125 0), f_low := 3, f_high := 0 } : MakotoPkg.m_sha512.T_Hasher) = [14627820504311094923, 13087528040916209671, 2822686776724738403, 1912728407553039341, 9261097567715314723, 6393682798125262247, 11746493928083856599, 893561618612861461] := by
-  unfold MakotoPkg.m_sha512.sf_final_words
-  rw [if_neg (by decide +kernel), if_neg (by decide +kernel)]
-  change MakotoPkg.m_sha512.sf_compressed (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha384).f_state (MakotoPkg.m_sha512.sf_with_length (MakotoPkg.m_sha512.sf_zeroed (Makoto.Seq.update ([97, 98, 99] ++ List.replicate 125 0) 3 128) 4 128) 0 24 8) = _
-  rw [padding]
-  rw [lengthBlock]
-  unfold MakotoPkg.m_sha512.sf_compressed
-  ukehi_fold MakotoPkg.m_sha512.sf_expand
-  ukehi_fold MakotoPkg.m_sha512.sf_load_words
-  ukehi_fold MakotoPkg.m_sha512.sf_rounds
-  decide +kernel
-unfold MakotoPkg.m_sha512.sf_output_matches
-rw [append0, finalWords]
-ukehi_finite
+-- @goal sha512::@example7#d.example.2 sha256:ca7c89dfedb5fc35dae5bb339ebb2da948a8688e7c7684d94eb188399df31ff7
+exact ⟨by decide +kernel, fun _ => rfl, fun h => by contradiction⟩

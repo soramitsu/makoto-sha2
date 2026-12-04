@@ -1,11 +1,4 @@
--- @goal sha512::@example3#d.example.2 sha256:8e320bd4056d72cb967994df65992d71c852314ad2f0a054e07380837c1018b7
-unfold MakotoPkg.m_sha512.sf_appended
-iterate 2
-  rw [MakotoPkg.m_sha512.sf_absorb]
-  simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos, dif_neg]
-all_goals rfl
-
--- @goal sha512::@example3#d.example.1 sha256:f712f653043a3d3c26d1a6efade0c8fa23d405a837b49219fe1672aec00b05d7
+-- @goal sha512::@example3#d.example.1 sha256:d6c2e507d5481b149cdee992dc03e4992e1cabd79a55de9d962c22727f4bb24f
 have reduced : ∀ a b c d e f g h : Int, ∀ i : Int, 0 ≤ i → i < 8 →
     0 ≤ Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ∧
     Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ≤ 18446744073709551615 := by
@@ -14,3 +7,14 @@ have reduced : ∀ a b c d e f g h : Int, ∀ i : Int, 0 ≤ i → i < 8 →
   rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [Makoto.Seq.get] <;> omega
 repeat' first | apply And.intro | decide +kernel | ukehi_finite | apply reduced
+
+-- @goal sha512::@example3#d.example.2 sha256:f054623a9d9f575bba0ecafdb996d7b05a8295cd39e4401fd404633947c0d39e
+have value : MakotoPkg.m_sha512.sf_appended_prefix (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512) [97,98] 1 =
+    { f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512).f_state, f_block := Makoto.Seq.update (List.replicate 128 0) 0 97, f_low := 1, f_high := 0 } := by
+  unfold MakotoPkg.m_sha512.sf_appended_prefix
+  iterate 2
+    rw [MakotoPkg.m_sha512.sf_absorb]
+    simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos, dif_neg]
+  rfl
+rw [value]
+decide +kernel

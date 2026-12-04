@@ -1,16 +1,6 @@
--- @goal sha512::@example8#d.example.1 sha256:1bd056e2e0f3d04359afe016546e3e03d01da69ba1cc6ef0f8fa17a160319025
+-- @goal sha512::@example8#d.example.1 sha256:b5507d99f85257454ebfe949de3a757cc932803aec1d7fbd34c949c022bda9c5
 first | ukehi_finite | decide +kernel
 
--- @goal sha512::@example8#d.example.2 sha256:8c24cb5f0deac65d1e3075630c8935d5999535d6b8b397e05f791f221f4a1e3d
-unfold MakotoPkg.m_sha512.sf_output_matches
-unfold MakotoPkg.m_sha512.sf_appended
-ukehi_fold MakotoPkg.m_sha512.sf_absorb
-unfold MakotoPkg.m_sha512.sf_final_words
-rw [if_neg (by decide +kernel), if_neg (by decide +kernel)]
-ukehi_fold MakotoPkg.m_sha512.sf_zeroed
-ukehi_fold MakotoPkg.m_sha512.sf_with_length
-unfold MakotoPkg.m_sha512.sf_compressed
-ukehi_fold MakotoPkg.m_sha512.sf_expand
-ukehi_fold MakotoPkg.m_sha512.sf_load_words
-ukehi_fold MakotoPkg.m_sha512.sf_rounds
-ukehi_finite
+-- @goal sha512::@example8#d.example.2 sha256:fc1951bede69e925e1e96768c756526467feb8e1e3bf7f29adfcaa36bfe72489
+intro h
+exact (by decide : ¬ ([0] : List Int) = [7]) (h.2.1 (by decide))

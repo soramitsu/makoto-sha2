@@ -350,6 +350,18 @@ const CARRY: Hasher = Hasher {
 
 example new(Algorithm::Sha512) == initial(Algorithm::Sha512);
 example new(Algorithm::Sha384) != initial(Algorithm::Sha512);
+example update_prefix(
+    initial(Algorithm::Sha512) => Hasher {
+        algorithm: Algorithm::Sha512,
+        state: H512_512,
+        block: [0u8; 128].update(0, 97),
+        low: 1,
+        high: 0,
+    },
+    b"ab",
+    1,
+) == true;
+example update_prefix(initial(Algorithm::Sha512) => initial(Algorithm::Sha512), b"ab", 1) != true;
 example update(
     CARRY => Hasher {
         algorithm: Algorithm::Sha384,

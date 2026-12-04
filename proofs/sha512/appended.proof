@@ -1,6 +1,7 @@
--- @goal sha512::appended#d.refinement.1 sha256:fa575cf6edb02b01aa877e5977c12676314cc4ae2ac160440e99c93b19b09116
+-- @goal sha512::appended#d.refinement.1 sha256:59628feef45a56554afc757667ac0b2615d14f068e89d9b622ce412bc9f4a217
 intros
 expose_names
+unfold MakotoPkg.m_sha512.sf_appended_prefix
 let valid := fun (a : MakotoPkg.m_sha512.T_Hasher) =>
   (Makoto.Seq.len a.f_state = 8 ∧
     ∀ j : Int, 0 ≤ j → j < 8 → 0 ≤ Makoto.Seq.get a.f_state j ∧ Makoto.Seq.get a.f_state j ≤ 18446744073709551615) ∧

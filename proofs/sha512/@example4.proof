@@ -1,8 +1,20 @@
--- @goal sha512::@example4#d.example.2 sha256:54dfb3aa6850b49b0117c3ba9e8f7047fb011628526fac7540049548644cf309
-intro eq
-have h := congrArg MakotoPkg.m_sha512.T_Hasher.f_high eq
-revert h
-decide +kernel
+-- @goal sha512::@example4#d.example.1 sha256:942fcfabeb21118ff4611ebe15048e50c2559e599ebc5e31d294ab482ad56229
+have reduced : ∀ a b c d e f g h : Int, ∀ i : Int, 0 ≤ i → i < 8 →
+    0 ≤ Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ∧
+    Makoto.Seq.get [a % 18446744073709551616, b % 18446744073709551616, c % 18446744073709551616, d % 18446744073709551616, e % 18446744073709551616, f % 18446744073709551616, g % 18446744073709551616, h % 18446744073709551616] i ≤ 18446744073709551615 := by
+  intro a b c d e f g h i hi hi'
+  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Makoto.Seq.get] <;> omega
+repeat' first | apply And.intro | decide +kernel | ukehi_finite | apply reduced
 
--- @goal sha512::@example4#d.example.1 sha256:4a1a4d88a4f305cdeb281c65be85e34005774ca41b14953fcf911a11fe3cd083
-first | ukehi_finite | decide +kernel
+-- @goal sha512::@example4#d.example.2 sha256:e52863f84493714279b324a92ae48797df2c0327647731dfd41713e793e991c3
+have value : MakotoPkg.m_sha512.sf_appended_prefix (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512) [97,98] 1 =
+    { f_algorithm := MakotoPkg.m_sha512.T_Algorithm.v_Sha512, f_state := (MakotoPkg.m_sha512.sf_initial MakotoPkg.m_sha512.T_Algorithm.v_Sha512).f_state, f_block := Makoto.Seq.update (List.replicate 128 0) 0 97, f_low := 1, f_high := 0 } := by
+  unfold MakotoPkg.m_sha512.sf_appended_prefix
+  iterate 2
+    rw [MakotoPkg.m_sha512.sf_absorb]
+    simp (disch := first | decide +kernel | ukehi_finite) only [dif_pos, dif_neg]
+  rfl
+rw [value]
+decide +kernel
